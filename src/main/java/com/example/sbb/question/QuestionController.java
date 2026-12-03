@@ -11,12 +11,12 @@ import java.util.List;
 public class QuestionController {
 
     @Autowired
-    private QuestionRepository qRepo;
+    private QuestionRepository qService;
 
     @RequestMapping("/question/list")
     public String list(Model model){
-        List<Question> qList = qRepo.findAll();
-        model.addAtribute("qList", qList);
+        List<Question> qList = qService.getList();
+        model.addAttribute("qList", qList);
         return "question_list";
     }
 }

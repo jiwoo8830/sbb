@@ -17,7 +17,9 @@
     </thead>
     <tbody>
     <tr th:each="question : ${qList}">
-        <td th:text="${question.subject}"></td>
+        <td>
+            <a th:href="@{/question/detail/__${question.id}__}" th:text="${question.subject}"></a>
+        </td>
         <td th:text="${question.createDate}"></td>
     </tr>
     </tbody>

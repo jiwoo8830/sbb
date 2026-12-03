@@ -16,6 +16,7 @@ public class AnswerController {
 
     @Autowired
     private AnswerService aService;
+    @Autowired
     private QuestionService qService;
 
     @PostMapping("/create/{id}")

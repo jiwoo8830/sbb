@@ -9,5 +9,4 @@ public interface QuestionRepository extends JpaRepository<Question, Integer> {
     //자동 생성됨!
     Question findBySubject(String sb);
 
-    List<Question> getList();
 }

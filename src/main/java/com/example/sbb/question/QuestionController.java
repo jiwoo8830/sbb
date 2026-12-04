@@ -1,5 +1,7 @@
 package com.example.sbb.question;
 
+import com.example.sbb.answer.Answer;
+import com.example.sbb.answer.AnswerForm;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -24,7 +26,7 @@ public class QuestionController {
     }
 
     @GetMapping(value = "/detail/{id}")
-    public String detail(Model model, @PathVariable("id") Integer id) {
+    public String detail(Model model, @PathVariable("id") Integer id, AnswerForm answerForm) {
         //DB에서 id 질문 조회
         Question question = qService.getQuestion(id);
         model.addAttribute("question", question);
@@ -32,7 +34,7 @@ public class QuestionController {
     }
     //질문 작성 폼
     @GetMapping("/create")
-    public String questionCreate() {
+    public String questionCreate(QuestionForm questionForm) {
         return "question_form";
     }
 

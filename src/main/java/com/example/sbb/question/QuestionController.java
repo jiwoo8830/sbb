@@ -4,6 +4,7 @@ import com.example.sbb.answer.Answer;
 import com.example.sbb.answer.AnswerForm;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -19,9 +20,9 @@ public class QuestionController {
     private QuestionService qService;
 
     @GetMapping("/list")
-    public String list(Model model){
-        List<Question> qList = qService.getList();
-        model.addAttribute("qList", qList);
+    public String list(Model model, @RequestParam(value = "page", defaultValue = "0" )int page){
+        Page<Question> paging = qService.getList(page);
+        model.addAttribute("qList", paging);
         return "question_list";
     }
 

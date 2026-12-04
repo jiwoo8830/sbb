@@ -5,6 +5,7 @@ import com.example.sbb.answer.AnswerRepository;
 import com.example.sbb.answer.AnswerService;
 import com.example.sbb.question.Question;
 import com.example.sbb.question.QuestionRepository;
+import com.example.sbb.question.QuestionService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -19,7 +20,7 @@ class SbbApplicationTests {
     @Autowired
     private AnswerRepository aRepo;
     @Autowired
-    private AnswerService questionService;
+    private QuestionService questionService;
 
 //    @Test
 //    void testQuestion() {

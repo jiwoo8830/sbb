@@ -1,10 +1,11 @@
 package com.example.sbb.question;
 
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -15,18 +16,34 @@ public class QuestionController {
     @Autowired
     private QuestionService qService;
 
-    @RequestMapping("/list")
+    @GetMapping("/list")
     public String list(Model model){
         List<Question> qList = qService.getList();
         model.addAttribute("qList", qList);
         return "question_list";
     }
 
-    @RequestMapping(value = "/detail/{id}")
+    @GetMapping(value = "/detail/{id}")
     public String detail(Model model, @PathVariable("id") Integer id) {
         //DB에서 id 질문 조회
         Question question = qService.getQuestion(id);
         model.addAttribute("question", question);
         return "question_detail";
+    }
+    //질문 작성 폼
+    @GetMapping("/create")
+    public String questionCreate() {
+        return "question_form";
+    }
+
+    //새 질문 입력
+    @PostMapping("/create")
+    public String questionCreate(@Valid QuestionForm questionForm, BindingResult result) {
+        if (result.hasErrors()){
+            return "question_form";//되돌아감
+        }
+        // TODO 질문을 저장한다.
+        qService.create(questionForm.getSubject(), questionForm.getContent());
+        return "redirect:/question/list"; // 질문 저장후 질문목록으로 이동
     }
 }

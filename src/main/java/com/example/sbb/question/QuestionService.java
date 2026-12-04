@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -40,7 +41,7 @@ public class QuestionService {
 
     //현재 페이지와 한페이지 갯수를 넣어 Pageable 객체를 만들어 입력하면
     public Page<Question> getList(int page) {
-        Pageable pageable = PageRequest.of(page, 10);
+        Pageable pageable = PageRequest.of(page, 10 , Sort.by("createDate").descending());
         return this.qRepo.findAll(pageable);
     }
 }

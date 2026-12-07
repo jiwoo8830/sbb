@@ -2,14 +2,18 @@ package com.example.sbb.question;
 
 import com.example.sbb.answer.Answer;
 import com.example.sbb.answer.AnswerForm;
+import com.example.sbb.user.SiteUser;
+import com.example.sbb.user.UserService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import java.security.Principal;
 import java.util.List;
 
 @Controller
@@ -18,6 +22,8 @@ public class QuestionController {
 
     @Autowired
     private QuestionService qService;
+    @Autowired
+    private UserService uService;
 
     @GetMapping("/list")
     public String list(Model model, @RequestParam(value = "page", defaultValue = "0" )int page){
@@ -35,19 +41,23 @@ public class QuestionController {
         return "question_detail";
     }
     //질문 작성 폼
+    @PreAuthorize("isAuthenticated()")
     @GetMapping("/create")
     public String questionCreate(QuestionForm questionForm) {
         return "question_form";
     }
 
     //새 질문 입력
+    @PreAuthorize("isAuthenticated()")
     @PostMapping("/create")
-    public String questionCreate(@Valid QuestionForm questionForm, BindingResult result) {
+    public String questionCreate(@Valid QuestionForm questionForm, BindingResult result,
+                                 Principal principal) {
         if (result.hasErrors()){
             return "question_form";//되돌아감
         }
         // TODO 질문을 저장한다.
-        qService.create(questionForm.getSubject(), questionForm.getContent());
+        SiteUser siteUser = this.uService.getUser(principal.getName());
+        qService.create(questionForm.getSubject(), questionForm.getContent(), siteUser);
         return "redirect:/question/list"; // 질문 저장후 질문목록으로 이동
     }
 }

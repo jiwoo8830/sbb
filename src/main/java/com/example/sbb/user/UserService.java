@@ -1,9 +1,12 @@
 package com.example.sbb.user;
 
+import com.example.sbb.question.DataNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import java.util.Optional;
 
 @Service
 public class UserService {
@@ -21,6 +24,15 @@ public class UserService {
         user.setPassword(passwordEncoder.encode(password));
         this.userRepo.save(user);
         return user;
+    }
+    // 유저id로 유저 조회
+    public SiteUser getUser(String username) {
+        Optional<SiteUser> siteUser = this.userRepo.findByUsername(username);
+        if (siteUser.isPresent()) {
+            return siteUser.get();
+        } else {
+            throw new DataNotFoundException("siteuser not found");
+        }
     }
 
 }

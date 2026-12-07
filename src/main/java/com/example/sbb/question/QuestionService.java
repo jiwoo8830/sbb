@@ -58,4 +58,9 @@ public class QuestionService {
     public void delete(Question question) {
         this.qRepo.delete(question);
     }
+
+    public void vote(Question question, SiteUser siteUser) {
+        question.getVoter().add(siteUser);
+        this.qRepo.save(question);
+    }
 }

@@ -7,6 +7,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
+import java.util.Set;
 
 @Getter
 @Setter
@@ -28,4 +29,7 @@ public class Answer {
 
     @ManyToOne
     private SiteUser author; // 외래키 :글쓴이 ( 사이트유저 외래키 )
+
+    @ManyToMany
+    Set<SiteUser> voter; //추천인 (중복이 안됨)
 }

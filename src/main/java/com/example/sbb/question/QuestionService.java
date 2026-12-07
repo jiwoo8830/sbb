@@ -47,4 +47,15 @@ public class QuestionService {
         Pageable pageable = PageRequest.of(page, 10 , Sort.by("createDate").descending());
         return this.qRepo.findAll(pageable);
     }
+
+    public void modify(Question question, String subject, String content) {
+        question.setSubject(subject);
+        question.setContent(content);
+        question.setModifyDate(LocalDateTime.now());
+        this.qRepo.save(question);
+    }
+    //질문 삭제
+    public void delete(Question question) {
+        this.qRepo.delete(question);
+    }
 }
